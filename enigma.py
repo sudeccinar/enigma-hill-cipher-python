@@ -2,7 +2,7 @@ import string
 
 ALPHABET = string.ascii_uppercase
 
-# Rotor wirings and notch letters (Enigma I rotors)
+# Rotor kablolamaları ve çentik harfleri (Enigma I rotorları)
 ROTOR_I = ("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q")
 ROTOR_II = ("AJDKSIRUXBLHWTMCQGZNPYFVOE", "E")
 ROTOR_III = ("BDFHJLCPRTXVZNYEIWGAKMUSQO", "V")
@@ -50,7 +50,7 @@ class Plugboard:
 
 class Enigma:
     def __init__(self, positions="AAA", plugboard_pairs=()):
-        """positions: start letters of the left, middle and right rotors."""
+        """konumlar: sol, orta ve sağ rotorların başlangıç ​​harfleri."""
         positions = positions.upper()
         if len(positions) != 3 or any(p not in ALPHABET for p in positions):
             raise ValueError("Positions must be three letters, e.g. 'AAA'.")
@@ -61,7 +61,7 @@ class Enigma:
         self.plugboard = Plugboard(plugboard_pairs)
 
     def step(self):
-        """Rotor stepping with double stepping of the middle rotor."""
+        """Orta rotorun çifte adımlamasıyla rotor adımlama."""
         if self.middle.at_notch():
             self.left.rotate()
             self.middle.rotate()
@@ -74,14 +74,14 @@ class Enigma:
 
         letter = self.plugboard.swap(letter)
 
-        # Forward path: right -> middle -> left
+        # İleri yönlü yol: sağ -> orta -> sol
         letter = self.right.forward(letter)
         letter = self.middle.forward(letter)
         letter = self.left.forward(letter)
 
         letter = REFLECTOR[ALPHABET.index(letter)]
 
-        # Backward path: left -> middle -> right
+        # Geriye doğru yol: sol -> orta -> sağ
         letter = self.left.backward(letter)
         letter = self.middle.backward(letter)
         letter = self.right.backward(letter)
@@ -103,6 +103,6 @@ if __name__ == "__main__":
     encrypted = Enigma(start, pairs).encrypt(message)
     print("Encrypted text:", encrypted)
 
-    # Decryption: same machine, same initial settings
+    # Şifre çözme: aynı makine, aynı başlangıç ​​ayarları.
     decrypted = Enigma(start, pairs).encrypt(encrypted)
     print("Decrypted text:", decrypted)
