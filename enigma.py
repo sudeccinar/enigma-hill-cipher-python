@@ -2,7 +2,7 @@ import string
 
 ALPHABET = string.ascii_uppercase
 
-# Rotor wirings and notch letters (historical Enigma I rotors)
+# Rotor wirings and notch letters (Enigma I rotors)
 ROTOR_I = ("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q")
 ROTOR_II = ("AJDKSIRUXBLHWTMCQGZNPYFVOE", "E")
 ROTOR_III = ("BDFHJLCPRTXVZNYEIWGAKMUSQO", "V")
